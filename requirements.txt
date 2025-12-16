@@ -1,0 +1,82 @@
+# ====================================================
+# JARVIS AI Assistant - Main Dependencies
+# GPU-accelerated, fully local AI assistant
+# ====================================================
+
+# Core LLM & AI
+ollama>=0.4.0
+requests>=2.31.0
+
+# PyTorch - GPU support
+# For CUDA: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# Speech-to-Text (Whisper with GPU)
+faster-whisper>=0.10.0
+openai-whisper>=20231117
+ctranslate2>=3.24.0
+
+# Text-to-Speech (Coqui TTS)
+TTS>=0.22.0
+scipy>=1.10.0
+librosa>=0.10.1
+soundfile>=0.12.1
+numba>=0.57.0
+
+# Wake Word Detection
+pvporcupine>=3.0.0
+
+# Audio Processing
+pyaudio>=0.2.14
+pydub>=0.25.1
+noisereduce>=3.0.0
+
+# Desktop Automation
+pyautogui>=0.9.54
+pywin32>=306
+psutil>=5.9.6
+keyboard>=0.13.5
+mouse>=0.7.1
+
+# WhatsApp Integration (Selenium)
+selenium>=4.16.0
+webdriver-manager>=4.0.1
+
+# Google Calendar Integration
+google-auth>=2.25.0
+google-auth-httplib2>=0.2.0
+google-auth-oauthlib>=1.2.0
+google-api-python-client>=2.110.0
+
+# Database (SQLAlchemy)
+sqlalchemy>=2.0.23
+alembic>=1.13.0
+
+# Task Scheduling
+APScheduler>=3.10.4
+
+# System & Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+aiohttp>=3.9.1
+colorlog>=6.8.0
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# Encryption for sensitive data
+cryptography>=41.0.7
+
+# Performance Monitoring
+py-cpuinfo>=9.0.0
+GPUtil>=1.4.0
+nvidia-ml-py3>=7.352.0
+
+# Vector DB (Optional - for advanced memory)
+chromadb>=0.4.18
+sentence-transformers>=2.2.2
+
+# Additional core dependencies
+numpy>=1.24.0
+pillow>=10.0.0

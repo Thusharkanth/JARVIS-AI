@@ -1,0 +1,180 @@
+# ====================================================
+# JARVIS AI Assistant - Configuration
+# ====================================================
+
+# System Settings
+system:
+  name: "JARVIS"
+  version: "1.0.0"
+  debug_mode: false
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# LLM Configuration (Ollama + Qwen)
+llm:
+  provider: "ollama"
+  model: "qwen2.5:7b"  # or qwen2.5:14b for better performance
+  base_url: "http://localhost:11434"
+  timeout: 30
+  temperature: 0.7
+  max_tokens: 2048
+  top_p: 0.9
+  gpu_layers: -1  # -1 = all layers on GPU
+  context_window: 8192
+
+# Wake Word Detection
+wake_word:
+  enabled: true
+  keyword: "jarvis"
+  sensitivity: 0.5  # 0.0 to 1.0
+  model_path: "data/models/jarvis_wake_word.ppn"
+  access_key: ""  # Porcupine access key from Picovoice Console
+
+# Speech-to-Text (Whisper)
+stt:
+  model: "base.en"  # tiny, base, small, medium, large-v3
+  device: "cuda"  # cuda or cpu
+  compute_type: "float16"  # float16 for GPU, int8 for CPU
+  language: "en"
+  beam_size: 5
+  vad_filter: true  # Voice Activity Detection
+  energy_threshold: 300
+  pause_threshold: 0.8
+
+# Text-to-Speech (Coqui TTS)
+tts:
+  model: "tts_models/en/vctk/vits"  # High-quality English
+  device: "cuda"
+  speaker: "p326"  # Robotic/male voice
+  speed: 1.1
+  pitch: 0.9
+  use_gpu: true
+  vocoder: "vocoder_models/en/vctk/hifigan_v2"
+
+# Voice Settings
+voice:
+  continuous_listening: true
+  auto_respond: true
+  confirmation_required: false
+  ambient_noise_duration: 1.0
+
+# UI Configuration
+ui:
+  theme: "ironman"  # ironman, dark, light
+  width: 1200
+  height: 800
+  fullscreen: false
+  opacity: 0.95
+  always_on_top: false
+  frameless: true
+  animations_enabled: true
+  voice_visualizer: true
+
+# Database
+database:
+  type: "sqlite"
+  path: "data/jarvis.db"
+  echo: false  # SQL query logging
+  pool_size: 5
+
+# Modules Configuration
+modules:
+  automation:
+    enabled: true
+    safe_mode: true  # Require confirmation for risky commands
+    allowed_apps:
+      - "chrome.exe"
+      - "code.exe"
+      - "notepad.exe"
+      - "spotify.exe"
+    blocked_apps:
+      - "regedit.exe"
+      - "cmd.exe"  # Remove if you want full control
+
+  whatsapp:
+    enabled: true
+    webdriver: "chrome"
+    headless: false
+    profile_path: ""  # Chrome profile path for persistent session
+
+  calendar:
+    enabled: true
+    credentials_path: "data/google_calendar_credentials.json"
+    token_path: "data/google_calendar_token.json"
+    calendar_id: "primary"
+
+  email:
+    enabled: false
+    provider: "gmail"  # gmail, outlook
+    check_interval: 300  # seconds
+
+  productivity:
+    focus_mode_enabled: true
+    focus_mode_blocked_apps:
+      - "chrome.exe"
+      - "firefox.exe"
+    focus_duration: 25  # minutes (Pomodoro)
+    break_duration: 5
+    daily_report_time: "20:00"
+
+  mood_tracking:
+    enabled: true
+    sentiment_analysis: true
+    daily_prompt_time: "21:00"
+
+# Notifications
+notifications:
+  enabled: true
+  sound_enabled: true
+  show_popup: true
+  priority_keywords:
+    - "urgent"
+    - "important"
+    - "meeting"
+    - "deadline"
+
+# Scheduling (APScheduler)
+scheduler:
+  enabled: true
+  timezone: "UTC"
+  job_stores:
+    default:
+      type: "sqlite"
+      path: "data/jobs.db"
+
+# Security
+security:
+  encrypt_tokens: true
+  encryption_key_path: "data/.secret_key"
+  require_confirmation_for:
+    - "delete_file"
+    - "send_message"
+    - "system_command"
+    - "install_software"
+
+# Performance
+performance:
+  gpu_memory_fraction: 0.8  # Max GPU memory to use
+  cpu_threads: 4
+  batch_processing: true
+  cache_enabled: true
+  cache_size_mb: 512
+
+# Logging
+logging:
+  enabled: true
+  log_file: "data/jarvis.log"
+  max_size_mb: 50
+  backup_count: 5
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# API Keys (Use .env file instead for sensitive data)
+api_keys:
+  openweather: ""
+  news_api: ""
+
+# Feature Flags
+features:
+  experimental_memory: false
+  vector_embeddings: false
+  multi_user: false
+  voice_cloning: false
